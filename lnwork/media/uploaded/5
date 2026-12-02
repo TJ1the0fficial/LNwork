@@ -1,0 +1,4 @@
+HTTP is a protocol, which allows to send forms (data) from the client to the server.
+It also allows us to request some data from the server (ex.: HTML). The server "mostly" can't do the same with the client, only in very rare cases, which are not important right now.
+
+source [Overview of HTTP - HTTP | MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview#components_of_http-based_systems) 

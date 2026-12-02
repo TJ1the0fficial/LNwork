@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect
 from django.http import HttpResponse, HttpRequest
 from front.forms import *
 from django.core.files.storage import default_storage
-from django.core.files.uploadedfile import UploadedFile
+from django.core.files.uploadedfile import UploadedFile, InMemoryUploadedFile
 
 # Create your views here.
 def fill_with_options():
@@ -23,19 +23,14 @@ def file_upload(request : HttpRequest):
     if request.method == "POST" and len(request.FILES) > 0:
         form = FileModelForm(request.POST, request.FILES)
         if form.is_valid():
+            files = request.FILES.getlist("requested_file_test")
 
-            # 1. we get the files from the HttpRequest sent from the client
-            file : UploadedFile | list[object] = request.FILES["requested_file_test"]
-            print(f"form is valid\nform : {form.files}")
+            for file in files:
+                if isinstance(file,UploadedFile):
+                    file_object = FileModel.objects.create()
+                    
+                    file_name = default_storage.save(f"uploaded/{file_object.pk}",file)
 
-            # 2. we check whether it is one file or multiple files
-            if (file is UploadedFile):
-                file_name = default_storage.save("ABLAK",file)
-                print(file_name)
-                print("Lasagna")
-            elif (file is list[object]):
-                for f in file:
-                    default_storage.save(f.name,f)
         else:
             raise ValueError(f"Form is not valid!\nform.errors : {form.errors}")
     elif len(request.FILES) == 0:
