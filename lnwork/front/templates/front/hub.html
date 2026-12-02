@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hub</title>
+</head>
+<body>
+    <form action="test" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {{ form.as_p }}
+        <input type="file" name="requested_file_test">
+        <input type="submit" value="upload">
+    </form>
+
+    {% comment %} <select name="" id="">
+        {% for option in options%}
+            <option>{{option}}</option>
+        {%endfor%}
+    </select> {% endcomment %}
+    
+    {% comment %} <form action="/?file_download" method="POST">{% csrf_token %}<button>download</button></form> {% endcomment %}
+</body>
+</html>
