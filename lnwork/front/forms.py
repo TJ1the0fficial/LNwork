@@ -4,4 +4,5 @@ from front.models import *
 class FileModelForm(forms.ModelForm):
     class Meta: # crashes
         model = FileModel
-        fields = ("parent_directory","type",)
+        # fields = ("name","parent_directory","type",)
+        fields = ()

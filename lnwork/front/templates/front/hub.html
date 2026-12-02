@@ -4,22 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>hub</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static "main.css" %}">
 </head>
 <body>
-    <form action="test" method="POST" enctype="multipart/form-data">
+    <form action="file_upload" method="POST" enctype="multipart/form-data">
         {% csrf_token %}
-        {{ form.non_field_errors }}
-        {{ form.as_p }}
         <input type="file" name="requested_file_test" multiple>
         <input type="submit" value="upload">
     </form>
 
-    {% comment %} <select name="" id="">
+    {% if options|length > 0%}
+    <ul>
         {% for option in options%}
-            <option>{{option}}</option>
+            <li><a href="file_download/{{option.pk}}">download {{option.name}}</a></li>
         {%endfor%}
-    </select> {% endcomment %}
-    
-    {% comment %} <form action="/?file_download" method="POST">{% csrf_token %}<button>download</button></form> {% endcomment %}
+    </ul>
+    {% endif %}
+
+    {% if options|length > 0 %}
+    <div id="file-container">
+        {% for option in options %}
+        <div class="file-box">
+            <div>
+                <img src="" alt="">
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
 </body>
 </html>

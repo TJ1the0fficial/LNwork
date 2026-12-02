@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "docs/views.py.md",
+                "file": "docs/tasks.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "views.py"
+              "title": "tasks"
             }
           }
         ]
@@ -190,23 +190,23 @@
   },
   "active": "30b91ce198ff2af1",
   "lastOpenFiles": [
+    "lnwork/db.sqlite3-journal",
     "lnwork/media/uploaded/6",
     "lnwork/media/uploaded/5",
+    "lnwork/media/uploaded/3",
+    "lnwork/media/uploaded/4",
+    "lnwork/media/uploaded/2",
+    "lnwork/media/uploaded/1",
     "lnwork/media/uploaded",
     "lnwork/media",
+    "lnwork/front/static/main.css",
+    "lnwork/media/uploaded/7",
+    "docs/views.py.md",
     "lnwork/media/uploaded/tasks.md",
     "lnwork/media/uploaded/http.md",
-    "lnwork/media/ABLAAAK_MYw9Wa3",
-    "lnwork/media/ABLAAAK",
     "README.md",
-    "LICENSE",
-    "lnwork/uploaded_files",
-    "lnwork/files",
     "docs/urls.py 1.md",
-    "docs/views.py.md",
     "docs/tasks.md",
-    "lnwork/front/migrations/__pycache__/0002_filemodel_type.cpython-315.pyc",
-    "lnwork/front/migrations/0002_filemodel_type.py",
     "docs/libraries.md",
     "docs/settings.py.md",
     "docs/models.md",
