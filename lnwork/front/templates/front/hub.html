@@ -11,24 +11,42 @@
 <body>
     <form action="file_upload" method="POST" enctype="multipart/form-data">
         {% csrf_token %}
-        <input type="file" name="requested_file_test" multiple>
-        <input type="submit" value="upload">
+        <input type="file" name="requested_file_test" multiple class="nice-button">
+        <input type="submit" value="upload" class="nice-button">
     </form>
-
-    {% if options|length > 0%}
-    <ul>
-        {% for option in options%}
-            <li><a href="file_download/{{option.pk}}">download {{option.name}}</a></li>
-        {%endfor%}
-    </ul>
-    {% endif %}
 
     {% if options|length > 0 %}
     <div id="file-container">
         {% for option in options %}
         <div class="file-box">
-            <div>
-                <img src="" alt="">
+            <div class="file-title-wrapper">
+                <span class="file-title">
+                    {{ option.name }}
+                </span>
+            </div>
+            <div class="file-options">
+                <button class="file-settings-button nice-button">Settings</button>
+                <nav>
+                    <ul>
+                        <li class="dropdown-options">
+                            <form action="file_download/{{ option.pk }}" method="POST">
+                                {% csrf_token %}
+                                <button class="nice-button">Download</button>
+                            </form>
+                        </li>
+                        <li class="dropdown-options"><button class="nice-button">Share</button></li>
+                        <li class="dropdown-options">
+                            <form action="file_delete/{{ option.pk }}" method="POST">
+                                {% csrf_token %}
+                                <button class="nice-button">Delete</button>
+                            </form>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="img-rounder">
+                <!--For test purposes, instead of a picture, I will put in a div with a color, the size is not finite-->
+                <div style="width: 15vw; height: 15vw; background-color: rgb(140, 156, 167)"></div>
             </div>
         </div>
         {% endfor %}

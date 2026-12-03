@@ -13,15 +13,30 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "docs/tasks.md",
+                "file": "docs/css.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "tasks"
+              "title": "css"
+            }
+          },
+          {
+            "id": "884a7707c8bf51fe",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "docs/daisyui.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "daisyui"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -188,28 +203,31 @@
       "bases:Create new base": false
     }
   },
-  "active": "30b91ce198ff2af1",
+  "active": "884a7707c8bf51fe",
   "lastOpenFiles": [
-    "lnwork/db.sqlite3-journal",
-    "lnwork/media/uploaded/6",
-    "lnwork/media/uploaded/5",
+    "lnwork/front/templates/front/home.html",
+    "lnwork/front/templates/front/home",
+    "lnwork/front/templates/front/login.html",
+    "lnwork/front/templates/front/register.html",
+    "lnwork/media/uploaded/9",
+    "lnwork/media/uploaded/8",
     "lnwork/media/uploaded/3",
-    "lnwork/media/uploaded/4",
     "lnwork/media/uploaded/2",
     "lnwork/media/uploaded/1",
-    "lnwork/media/uploaded",
-    "lnwork/media",
-    "lnwork/front/static/main.css",
-    "lnwork/media/uploaded/7",
+    "lnwork/db.sqlite3-journal",
+    "lnwork/front/migrations/__pycache__/0005_usermodel_alter_directorymodel_name_and_more.cpython-315.pyc",
+    "docs/form.py.md",
+    "docs/daisyui.md",
+    "docs/settings.py.md",
+    "docs/models.md",
+    "docs/css.md",
+    "docs/tasks.md",
     "docs/views.py.md",
     "lnwork/media/uploaded/tasks.md",
     "lnwork/media/uploaded/http.md",
     "README.md",
     "docs/urls.py 1.md",
-    "docs/tasks.md",
     "docs/libraries.md",
-    "docs/settings.py.md",
-    "docs/models.md",
     "docs/urls.py.md"
   ]
 }

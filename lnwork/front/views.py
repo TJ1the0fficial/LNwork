@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from django.http import HttpResponse, HttpRequest
 from front.forms import *
 from django.core.files.storage import default_storage
+from django.core.files import File
 from django.core.files.uploadedfile import UploadedFile, InMemoryUploadedFile
 from django.utils.encoding import smart_str
 from django.utils.text import get_valid_filename
@@ -81,3 +82,28 @@ def file_download(request : HttpRequest, pk):
 
     # return redirect("hub")
     return response
+
+def file_delete(request : HttpRequest, pk):
+    file : File
+    record : FileModel
+
+    # get file_model
+    record = FileModel.objects.get(pk=pk)
+
+    # does it exist? if not, alert the user of the bug!
+    if record == record.DoesNotExist:
+        return HttpResponse("The record from the database of the file is either missing or can not be deleted for now!")
+        
+    # if file doesn't exist, then it will definitely raise an error, which we will catch
+    try:
+        file = default_storage.open("uploaded/"+str(pk),"rb")
+        file.close()
+    except FileNotFoundError:
+        return HttpResponse(f"File does not exist! id : {pk}")
+
+    # success!
+    record.delete()
+    default_storage.delete("uploaded/"+str(pk))
+    # return HttpResponse("Requested file does not exist. pk : "+str(pk))
+
+    return redirect("hub")
